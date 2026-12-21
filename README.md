@@ -1,0 +1,7 @@
+# Fastest Phone Normalizer
+
+Entry for the make.fun contest `u-hazel-marten-61-8892-fastest-phone-normalizer-bf083984`. The program reads the only test file in `MAKEFUN_INPUT_DIR` (or `/input`), walks the bytes of each line once to find an extension tail and to collect digits while rejecting characters that are not noise, then reads the calling code from a table indexed by the first three digits and checks the trunk prefix, the national length and the leading zero before writing one answer line per input line to `MAKEFUN_OUTPUT_DIR` (or `/output`). There are no regular expressions and no per line allocations. `main.ts` is a two line loader that imports `normalizer.mjs`, because Node spends about forty milliseconds stripping types from a `.ts` file at every start, which is more than the program's own work on a one megabyte test.
+
+[![make.fun contest](https://make.fun/badge/u-hazel-marten-61-8892-fastest-phone-normalizer-bf083984.svg)](https://make.fun/bounty/u-hazel-marten-61-8892-fastest-phone-normalizer-bf083984)
+[![contest rank](https://make.fun/badge/u-hazel-marten-61-8892-fastest-phone-normalizer-bf083984/gagbe88/phone-e164-sprint/rank.svg)](https://make.fun/bounty/u-hazel-marten-61-8892-fastest-phone-normalizer-bf083984)
+[![contest reward](https://make.fun/badge/u-hazel-marten-61-8892-fastest-phone-normalizer-bf083984/gagbe88/phone-e164-sprint/reward.svg)](https://make.fun/bounty/u-hazel-marten-61-8892-fastest-phone-normalizer-bf083984)
