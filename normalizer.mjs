@@ -204,20 +204,32 @@ function writeAnswer(source, start, end, out, position, digits) {
 
 const inputDir = process.env.MAKEFUN_INPUT_DIR || "/input";
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
-const inputName = readdirSync(inputDir)[0];
+const inputNames = readdirSync(inputDir);
+// The test file is the one named for the test, not simply the first entry, so a
+// stray file beside it cannot be read in its place.
+const inputName = inputNames.find((name) => name.endsWith(".in")) || inputNames[0];
 const source = readFileSync(inputDir + "/" + inputName);
 const out = Buffer.allocUnsafe(source.length * 8 + 64);
 const digits = new Uint8Array(128);
 
 let position = 0;
 let lineStart = 0;
-while (lineStart < source.length) {
+// Every line but the last piece ends at a line feed, and lastBreak tells where
+// the final one is, so the scan below needs no end of buffer test per byte.
+const lastBreak = source.lastIndexOf(NEWLINE);
+while (lineStart <= lastBreak) {
   let lineEnd = lineStart;
-  while (lineEnd < source.length && source[lineEnd] !== NEWLINE) lineEnd++;
+  while (source[lineEnd] !== NEWLINE) lineEnd++;
   let contentEnd = lineEnd;
   if (contentEnd > lineStart && source[contentEnd - 1] === CARRIAGE_RETURN) contentEnd--;
   position = writeAnswer(source, lineStart, contentEnd, out, position, digits);
   lineStart = lineEnd + 1;
+}
+// Whatever stands after the last line feed is one last line without its break.
+if (lineStart < source.length) {
+  let contentEnd = source.length;
+  if (contentEnd > lineStart && source[contentEnd - 1] === CARRIAGE_RETURN) contentEnd--;
+  position = writeAnswer(source, lineStart, contentEnd, out, position, digits);
 }
 
 writeFileSync(outputDir + "/" + inputName.replace(/\.in$/, ".out"), out.subarray(0, position));
